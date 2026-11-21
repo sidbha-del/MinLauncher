@@ -51,10 +51,11 @@ class HomeScreen(host: HomeActivity) : Screen(host) {
     private var listenBar: SegmentBar? = null
 
     /** Side margin, in dp, of the content: 24 (the grid's gutter). Blocks that run under the ringer
-     *  slider's reach keep a wider margin on the right so nothing meets its knob. */
+     *  slider's reach keep a wider margin on its side so nothing meets its thumb: the slider's 48dp
+     *  touch strip plus its 4dp margin is 52, and the capsule inside it is only 26dp wide. */
     private val gutter = 24
-    private val endGutter get() = if (host.prefs.ringerSlider && !host.prefs.ringerSliderLeft) 72 else gutter
-    private val startGutter get() = if (host.prefs.ringerSlider && host.prefs.ringerSliderLeft) 72 else gutter
+    private val endGutter get() = if (host.prefs.ringerSlider && !host.prefs.ringerSliderLeft) 56 else gutter
+    private val startGutter get() = if (host.prefs.ringerSlider && host.prefs.ringerSliderLeft) 56 else gutter
 
     override fun build(): View {
         val frame = GestureFrame(host).apply {
